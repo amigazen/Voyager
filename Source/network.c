@@ -794,9 +794,20 @@ static int un_idle_cached( struct unode *un )
 		return( FALSE );
 	for( ns = FIRSTNODE( &un->clients ); NEXTNODE( ns ); ns = NEXTNODE( ns ) )
 	{
-		if( !ns->removeme && ns->informstate < 3 )
+		/*
+		 * Closed clients are only freed by processunode(), which then
+		 * un_delete()s the unode when nothing keeps it. Treating a
+		 * removeme client as idle cache skipped that and leaked the page.
+		 */
+		if( ns->removeme || ns->informstate < 3 )
 			return( FALSE );
 	}
+	/*
+	 * No clients left. processunode() un_delete()s this unode unless the
+	 * buffer is kept in the memory cache.
+	 */
+	if( ISLISTEMPTY( &un->clients ) && ( !un->membuff || un->errorcode || !un->keepinmem ) )
+		return( FALSE );
 	return( TRUE );
 }
 

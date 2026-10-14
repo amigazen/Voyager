@@ -12,6 +12,11 @@ the VaporWare history from the Voyager 3.2 product readme (2000-04-16).
 
 ## [Unreleased]
 
+### Fixed
+
+- Finished pages were left on the network list. A closed client was treated
+  as idle cache, so `processunode()` never freed it or the page.
+
 ## [3.5.3] - 2026-10-14
 
 ### Added
