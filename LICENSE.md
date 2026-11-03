@@ -1,17 +1,17 @@
 # License
 
-Voyager is a web browser for AmigaOS (and historically MorphOS / related
+Voyager V3 is a web browser for AmigaOS (and historically MorphOS / related
 targets). This repository is a modified source tree based on the original
-GPL release.
+GPL release made by David "Zapek" Gerber here: https://github.com/zapek/Voyager
 
 ## Voyager
 
 Copyright (C) 1995-2003 Oliver Wagner (owagner@vapor.com).
 
-Parts copyright David Gerber (zapek@vapor.com),
+Parts copyright David Gerber,
 amigazen project (https://www.amigazen.com)
-Jon Bright (jon@siliconcircus.com),
-and Matt Sealey (neko@vapor.com).
+Jon Bright,
+and Matt Sealey.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

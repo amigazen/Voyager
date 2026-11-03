@@ -7,8 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 where version numbers allow.
 
 Product **3.5.3** is the SAS/C 68k rebuild. **3.4.9** and **3.3.126** summarise the
-limited post-3.2 CVS line from `Source/V.ReadMe`. **3.2.0** through **3.0.0** is
-the VaporWare history from the Voyager 3.2 product readme (2000-04-16).
+limited post-3.2 CVS line. **3.2.0** through **3.0.0** is the VaporWare history
+from the Voyager 3.2 product readme (2000-04-16). The per-build CVS notes for
+3.2 through 3.4.9 are in the appendix at the end of this file.
 
 ## [Unreleased]
 
@@ -32,7 +33,7 @@ the VaporWare history from the Voyager 3.2 product readme (2000-04-16).
   (for example German text) render instead of mojibake. Charset is taken
   from the MIME type and from `META`; incomplete UTF-8 sequences wait
   across download chunks. Named and numeric entities that fit Latin-1
-  are mapped the same way. This is not Unicode fonts.
+  are mapped the same way. This is not, however, Unicode font support.
 
 ### Changed
 
@@ -88,7 +89,7 @@ the VaporWare history from the Voyager 3.2 product readme (2000-04-16).
 ### Added
 
 - HTTPS via AmiTLS: `Source/VSSL/amitls` builds `voyager_ssl.vlib` on `amitls.library` (TLS 1.2, SNI). `VSSL_ConnectHost` is VSSL ABI v9. OpenSSL 0.9 under `Source/VSSL/openssl` is not linked. Needs `LIBS:amitls.library` and `Certificates/cacert.pem`.
-- Workbench documentation in `Internet/Voyager/Docs/` (including the VaporWare HTML manual under `Docs/voyager3docs/`) and an updated `V.ReadMe` for 3.5.2 (3.4 / 3.3 / 3.2 version history lives in this file).
+- Workbench documentation in `Internet/Voyager/Docs/` (including the VaporWare HTML manual under `Docs/voyager3docs/`) and an updated Workbench `V.ReadMe` for 3.5.2.
 - Factory fastlink **Docs** opens `file:///PROGDIR:Docs/voyager3docs/main.html` (replaces the historical www.vapor.com favourite).
 
 ### Changed
@@ -151,7 +152,7 @@ the VaporWare history from the Voyager 3.2 product readme (2000-04-16).
 
 ### Changed
 
-- Internal / MorphOS-era CVS after 3.3.126, from `Source/V.ReadMe` (3.4 through 3.4.9). Not a boxed retail product.
+- Internal / MorphOS-era CVS after 3.3.126 (3.4 through 3.4.9). Not a boxed retail product. Per-build notes are in the CVS appendix.
 - Faster scrolling; border scroller mode restored
 - Word-wrap and frameset-loop workarounds; `<PRE>` CR handling; double-buffered resizes
 - Preliminary `DD` / `DT` / `DL`; custom pointers; Google search from the URL gadget
@@ -170,7 +171,7 @@ the VaporWare history from the Voyager 3.2 product readme (2000-04-16).
 
 ### Changed
 
-- Limited VaporWare 3.3 line after the 3.2 boxed release (alpha from August 2000). Not a full retail release: CVS alphas, then public betas (3.3.65, 3.3.75, 3.3.79, 3.3.95, 3.3.104), then 3.3.126 dated 27.12.2002 as a 68020+ / MorphOS archive that must not be installed over 3.2. Per-build history is in `Source/V.ReadMe` (3.3.0–3.3.127).
+- Limited VaporWare 3.3 line after the 3.2 boxed release (alpha from August 2000). Not a full retail release: CVS alphas, then public betas (3.3.65, 3.3.75, 3.3.79, 3.3.95, 3.3.104), then 3.3.126 dated 27.12.2002 as a 68020+ / MorphOS archive that must not be installed over 3.2. Per-build history is in the CVS appendix (3.3.0–3.3.127).
 - Runs without TearOff if the classes are missing; navigation panel can attach vertically
 - CManager alias in the URL gadget; `ftp.` host names get an `ftp://` prefix
 - Incremental visual refresh; `BASE TARGET`; `<NOEMBED>`; plugin alias IDs for `navigator.plugins`

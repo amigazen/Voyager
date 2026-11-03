@@ -38,6 +38,8 @@ enum {
 
 // SAS/C Startup vars
 long __stack = 16000;
+/* Shell scans the binary for this and raises the stack before startup. */
+const char *stack_cookie = "$STACK: 16000";
 long __oslibversion = 37;
 
 //	sprintf() replacement (signature matches SAS/C stdlib.h)

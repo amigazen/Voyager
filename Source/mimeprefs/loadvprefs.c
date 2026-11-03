@@ -9,7 +9,7 @@ struct prefsnode {
 	struct MinNode n;
 	ULONG id;
 	ULONG size;
-	char data[ 0 ];
+	char data[?0 ];
 };
 
 static ULONG readlong( BPTR f )
@@ -150,24 +150,24 @@ int importvprefs( char *filename )
 
 		for( d = 0; mimetype_opts[ d ]; d++ )
 		{
-			if( !strncmp( n->data, mimetype_opts[ d ], strlen( mimetype_opts[ d ] ) ) )
+			if( !strncmp( n->data, mimetype_opts[?d ], strlen( mimetype_opts[?d ]?) ) )
 			{
 				mi.basetype = d;
 				break;
 			}
 		}
 
-		if( !strchr( n->data, '/' ) )
+		if( !strchr( n->data, '/'?) )
 			break;
 
-		strcpy( mi.type, strchr( n->data, '/' ) + 1 );
+		strcpy( mi.type, strchr( n->data, '/'?) + 1 );
 
 		n = fpn( DSI_MIME + DSI_MIME_EXT_OFFSET + c );
 		if( !n )
 			break;
 		strcpy( mi.ext, n->data );
 		for( p = mi.ext; *p; p++ )
-			if( *p == ',' )
+			if( *p == ','?)
 				*p = ' ';
 		
 		n = fpn( DSI_MIME + DSI_MIME_APP_OFFSET + c );
