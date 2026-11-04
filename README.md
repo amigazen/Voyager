@@ -373,6 +373,13 @@ The GPL tree already contains MorphOS conditionals. The first priority is a stab
 Native ports can be revisited once that line is solid. A 68k binary may run on OS4 in emulation the same way 
 other 68k MUI software does. 
 
+### The documentation says Voyager no longer needs vapor_toolkit.library but it is still included, why is that?
+
+Although Voyager and MimePrefs are now open source, and the dependencies on vapor_toolkit.library have been removed
+it is still the case that not all of the MUI components that Voyager depends on are open source, and they in turn
+still have dependencies on vapor_toolkit. Voyager looks for the library, and for all its unqiue dependencies, in 
+its local libs folder rather than the system LIBS: assign so that the user does not need to install it there.
+
 ### Can I contribute to the new Voyager?
 
 Yes please! Whether code, testing or translations and documentation, all contributions are welcome and will 
